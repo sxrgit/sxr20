@@ -1,0 +1,182 @@
+<odoo>
+    <data>
+        <template id="report_package_barcode_custom">
+            <t t-call="web.html_container">
+                <!-- quantity patterns are always 3 digit codes + 1 digit for number of digits (excluding units) -->
+                <t t-set="uom_unit_id" t-value="env.ref('uom.product_uom_unit').id"/>
+                <t t-set="gs1_uom_patterns"
+                   t-value="{rule.associated_uom_id.id: rule.pattern[1:4] + str(len(str('{:.10f}'.format(rule.associated_uom_id.rounding).rstrip('0')).split('.')[1])) for rule in env['barcode.rule'].search([('associated_uom_id', '!=', False), ('associated_uom_id.id', '!=', uom_unit_id), ('is_gs1_nomenclature', '=', True)])}"/>
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="package_quants" t-value="o.quant_ids.filtered('quantity')"/>
+                    <div class="page" style="page-break-before:always;">
+                        <div class="oe_structure"/>
+                        <table style="width:100%">
+                            <tr>
+                                <td style="width:50%">
+                                    <span t-field="o.name" style="font-size:25px"/>
+                                    <br/>
+                                    Packed Date:
+                                    <span t-field="o.pack_date">2021-9-01</span>
+                                </td>
+                                <td style="width:50%;">
+                                    <div t-field="o.name"
+                                         t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:300px;height:50px;'}">
+                                        <div class="bg-light border-1 rounded d-flex flex-column align-items-center justify-content-center px-1 py-2 opacity-75 text-muted text-center">
+                                            (package barcode)
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <table style="width:100%;border:1px solid black;border-collapse: collapse;">
+                            <thead>
+                                <tr style="border:1px solid black">
+                                    <td name="th_product" style="text-align:center;width: 45%;border:1px solid black">
+                                        Product
+                                    </td>
+                                    <td name="th_quantity" style="text-align:center;width: 10%;border:1px solid black">
+                                        Qty.
+                                    </td>
+                                    <td name="th_content_barcode"
+                                        style="text-align:center;width: 25%;border:1px solid black">Lot No.
+                                    </td>
+                                    <td name="th_content_barcode"
+                                        style="text-align:center;width: 20%;border:1px solid black">Bundles
+                                    </td>
+                                </tr>
+                            </thead>
+                            <t t-foreach="o.quant_ids" t-as="quant">
+                                <tr>
+                                    <td name="th_product" style="padding-left:5px;border:1px solid black;width: 40%;">
+                                        <span t-field="quant.product_id.display_name"/>
+                                    </td>
+                                    <td name="th_quantity"
+                                        style="text-align:right;padding-right:5px;border:1px solid black;width: 10%;">
+                                        <span t-out="quant.quantity">12.0</span>
+                                        <span t-field="quant.product_uom_id.name" groups="uom.group_uom">Units</span>
+                                    </td>
+                                    <td name="th_product" style="padding-left:5px;border:1px solid black;width: 25%;">
+                                        <span t-out="quant.lot_id.name"/>
+                                    </td>
+                                    <td style="border:1px solid black;width: 20%;"></td>
+
+                                </tr>
+                            </t>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <record id="package_paperformat_report" model="report.paperformat">
+            <field name="name">A4 Custom</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">100</field>
+            <field name="page_width">152</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">7</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="disable_shrinking" eval="True"/>
+            <field name="dpi">96</field>
+        </record>
+
+        <record id="action_report_picking_packages" model="ir.actions.report">
+            <field name="name">Package Report</field>
+            <field name="model">stock.quant.package</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">package_print_report.report_package_barcode_custom</field>
+            <field name="report_file">package_print_report.report_package_barcode_custom</field>
+            <field name="print_report_name">'Packages - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="stock.model_stock_quant_package"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="package_print_report.package_paperformat_report"/>
+        </record>
+
+        <template id="report_mrp_barcode_custom">
+            <t t-call="web.html_container">
+                <!-- quantity patterns are always 3 digit codes + 1 digit for number of digits (excluding units) -->
+
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="page-break-before:always;">
+                        <div class="oe_structure"/>
+                        <table style="width:100%">
+                            <tr>
+                                <td style="width:50%">
+                                    <span t-field="o.name" style="font-size:25px"/>
+                                    <br/>
+                                    Date:
+                                    <span t-field="o.date_finished" t-options='{"widget": "date"}'>2021-9-01</span>
+                                    <br/>
+                                    Mfg By: <span t-field="o.user_id"/>
+                                </td>
+                                <td style="width:50%;">
+                                    <div t-field="o.name"
+                                         t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:300px;height:50px;'}">
+                                        <div class="bg-light border-1 rounded d-flex flex-column align-items-center justify-content-center px-1 py-2 opacity-75 text-muted text-center">
+                                            (package barcode)
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <table style="width:100%;border:1px solid black;border-collapse: collapse;">
+                            <thead>
+                                <tr style="border:1px solid black">
+                                    <td name="th_product" style="text-align:center;width: 45%;border:1px solid black">
+                                        Product
+                                    </td>
+                                    <td name="th_quantity" style="text-align:center;width: 10%;border:1px solid black">
+                                        Qty.
+                                    </td>
+                                    <td name="th_content_barcode"
+                                        style="text-align:center;width: 45%;border:1px solid black">Lot No.
+                                    </td>
+
+                                </tr>
+                            </thead>
+                            <tr>
+                                <td name="th_product" style="padding-left:5px;border:1px solid black;width: 40%;">
+                                    <span t-field="o.product_id.display_name"/>
+                                    <span t-field="o.product_id.barcode" t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:200px;height:50px;'}"/>
+                                </td>
+                                <td name="th_quantity"
+                                    style="text-align:right;padding-right:5px;border:1px solid black;width: 10%;">
+                                    <span t-out="o.product_qty">12.0</span>
+                                    <span t-field="o.product_uom_id.name" groups="uom.group_uom">Units</span>
+                                </td>
+                                <td name="th_product" style="text-align:center;border:1px solid black;width: 45%;">
+                                    <br/>
+                                    <span t-out="o.lot_producing_id.name"/>
+                                    <div t-field="o.lot_producing_id.name"
+                                         t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:300px;height:50px;'}">
+                                        <div class="bg-light border-1 rounded d-flex flex-column align-items-center justify-content-center px-1 py-2 opacity-75 text-muted text-center">
+                                        </div>
+                                    </div>
+                                    <br/>
+                                </td>
+
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <record id="action_report_picking_packages" model="ir.actions.report">
+            <field name="name">MFG LABEL</field>
+            <field name="model">mrp.production</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">package_print_report.report_mrp_barcode_custom</field>
+            <field name="report_file">package_print_report.report_mrp_barcode_custom</field>
+            <field name="print_report_name">'Finished Product - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="package_print_report.package_paperformat_report"/>
+        </record>
+    </data>
+</odoo>
