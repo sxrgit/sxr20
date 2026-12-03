@@ -89,7 +89,6 @@
             <field name="model">stock.package</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">package_print_report.report_package_barcode_custom</field>
-            <field name="report_file">package_print_report.report_package_barcode_custom</field>
             <field name="print_report_name">'Packages - %s' % (object.name)</field>
             <field name="binding_model_id" ref="stock.model_stock_package"/>
             <field name="binding_type">report</field>
@@ -172,7 +171,6 @@
             <field name="model">mrp.production</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">package_print_report.report_mrp_barcode_custom</field>
-            <field name="report_file">package_print_report.report_mrp_barcode_custom</field>
             <field name="print_report_name">'Finished Product - %s' % (object.name)</field>
             <field name="binding_model_id" ref="mrp.model_mrp_production"/>
             <field name="binding_type">report</field>
