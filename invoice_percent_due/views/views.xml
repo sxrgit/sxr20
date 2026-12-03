@@ -16,8 +16,11 @@
             <field name="model">account.move</field>
             <field name="inherit_id" ref="account.view_move_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='amount_residual']" position="after">
-                    <field name="amount_due_percent" readonly="1" force_save="1"/>
+               <xpath expr="//field[@name='invoice_payments_widget']" position="after">
+                    <div class="d-flex justify-content-end gap-3" colspan="2">
+                                                <label for="amount_due_percent"/>
+                                                <field name="amount_due_percent" readonly="1" force_save="1" class="oe_subtotal_footer_separator w-auto"/>
+                                            </div>
                 </xpath>
             </field>
         </record>
