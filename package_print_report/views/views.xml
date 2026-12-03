@@ -166,7 +166,7 @@
             </t>
         </template>
 
-        <record id="action_report_picking_packages" model="ir.actions.report">
+        <record id="action_report_picking_packages_mfg" model="ir.actions.report">
             <field name="name">MFG LABEL</field>
             <field name="model">mrp.production</field>
             <field name="report_type">qweb-pdf</field>
