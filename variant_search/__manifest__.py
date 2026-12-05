@@ -7,7 +7,7 @@
 
 {
     "name": "Product variant search",
-    "version": "18.1",
+    'version': '20.0.1.0.0',
     "category": "Sales",
     "description": """
 		Enable search in product variants names instead then in product name only.
