@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="stock.action_report_location_barcode" model="ir.actions.report">
+            <field name="name">Location Barcode</field>
+            <field name="model">stock.location</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">rd_manufacturing_lot.report_new_location_barcode</field>
+            <field name="paperformat_id" ref="product.paperformat_label_sheet"/>
+            <field name="print_report_name">'Location - %s' % object.name</field>
+            <field name="binding_model_id" ref="stock.model_stock_location"/>
+            <field name="paperformat_id" ref="paperformat_label_lot_60_90_barcode"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="report_new_location_barcode">
+            <t t-call="web.basic_layout">
+
+                <t t-foreach="docs" t-as="o">
+                    <div class="row">
+
+                        <td>
+                            <div class="o_label_full" style="width:75mm;height:50mm;border: 1px solid black;">
+                                <div class="o_label_name text-center">
+                                    <strong>
+                                        <span t-field="o.name"/>
+                                    </strong>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <span t-if="o.barcode" t-field="o.barcode" style="padding:0"
+                                          t-options="{'widget': 'barcode', 'humanreadable': 1, 'symbology': 'auto', 'img_style': 'width:60mm;height:20mm'}">
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

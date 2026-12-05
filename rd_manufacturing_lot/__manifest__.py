@@ -1,0 +1,20 @@
+{
+    'name': 'Mrp Lot',
+    'version': '20.0.1.0.0',
+    'category': 'Sale/project',
+    'summary': 'Baki Packi Customizations',
+    'license': 'AGPL-3',
+    'author': 'Divyesh Kukadiya',
+    'depends': ['mrp','stock'],
+    'data': [
+        'report/mrp_report_views.xml',
+        'report/mrp_lot_barcode_template.xml',
+        'report/location_barcode.xml',
+        'report/product_barcode.xml',
+        'views/mrp_views.xml',
+        'views/product_views.xml',
+    ],
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+}

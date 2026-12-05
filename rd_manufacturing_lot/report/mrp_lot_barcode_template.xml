@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_mrp_lot_barcode">
+            <t t-call="web.basic_layout">
+
+                <t t-foreach="docs" t-as="o">
+                    <div class="row">
+                        <div class="col-8">
+                            <span style="font-size: 24px;" t-esc="o.product_id.default_code"/>
+                        </div>
+                        <div class="col-4" style="border:left:2px solid black;">
+                            <img t-attf-src="/rd_manufacturing_lot/static/src/baki_packi_logo.png"
+                                 style="width: 18mm;height:10mm;"/>
+
+                        </div>
+                    </div>
+                    <div class="row pt-3">
+                        <span t-if="o.product_id.default_code" t-field="o.product_id.default_code" style="padding:0"
+                              t-options="{'widget': 'barcode', 'humanreadable': 1, 'symbology': 'auto', 'img_style': 'width:80mm;height:15mm'}">
+                        </span>
+
+                    </div>
+                    <div class="row">
+                        <div class="pt-3 col-6">
+                            <span style="font-size: 12px;" t-esc="o.product_id.display_name"/>
+                        </div>
+                        <div class="pt-3 col-6">
+                            <div>
+                                <span style="font-size: 12px;">Lot No:
+                                    <span t-esc="o.lot_producing_id.name"/>
+                                </span>
+                            </div>
+                            <div>
+                                <span style="font-size: 12px;">PCS X BOX:
+                                    <span t-esc="o.product_id.packaging_ids[0].qty"/>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+
+        </template>
+    </data>
+</odoo>

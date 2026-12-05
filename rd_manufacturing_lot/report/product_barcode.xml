@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_product_barcode" model="ir.actions.report">
+            <field name="name">Product barcode</field>
+            <field name="model">product.product</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">rd_manufacturing_lot.report_product_barcode</field>
+            <field name="print_report_name">'Barcode- %s' % (object.display_name )</field>
+            <field name="binding_model_id" ref="model_product_product"/>
+            <field name="paperformat_id" ref="paperformat_label_lot_60_90_barcode"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="report_product_barcode">
+            <t t-call="web.basic_layout">
+
+                <t t-foreach="docs" t-as="o">
+                    <div class="row">
+                        <div class="col-8">
+                            <span style="font-size: 14px;" t-esc="o.display_name.split(']')[1]"/>
+                        </div>
+                        <div class="col-4" style="border:left:2px solid black;">
+                            <img t-attf-src="/rd_manufacturing_lot/static/src/baki_packi_logo.png"
+                                 style="width: 18mm;height:10mm;"/>
+
+                        </div>
+                    </div>
+                    <div class="row pt-3">
+                        <span t-if="o.default_code" t-field="o.default_code" style="padding:0"
+                              t-options="{'widget': 'barcode', 'humanreadable': 1, 'symbology': 'auto', 'img_style': 'width:80mm;height:15mm'}">
+                        </span>
+
+                    </div>
+                    <div class="row">
+                        <div class="pt-3 col-6">
+                            <div>
+                                <span style="font-size: 12px;">
+                                    <strong>Lot No:</strong>
+                                    <span t-esc=""/>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="pt-3 col-6">
+
+                            <div>
+                                <span style="font-size: 12px;">
+                                    <strong>PCS X BOX: </strong>
+                                    <span t-esc="o.pcs_in_box"/>
+                                </span>
+                                <br/>
+                                <span style="font-size: 12px;">
+                                    <strong>PCS X Packet: </strong>
+                                    <span t-esc="o.pcs_in_packet"/>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+
+        </template>
+    </data>
+</odoo>
