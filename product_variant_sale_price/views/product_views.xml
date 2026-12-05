@@ -19,10 +19,9 @@
     </record>
     <record id="product_variant_easy_edit_price_view" model="ir.ui.view">
         <field name="model">product.product</field>
-        <field name="inherit_id" ref="product.product_variant_easy_edit_view" />
+        <field name="inherit_id" ref="product.product_normal_form_view" />
         <field name="arch" type="xml">
-            <!-- Make the field editable -->
-            <field name="lst_price" position="attributes">
+            <field name="list_price" position="attributes">
                 <attribute name="readonly" />
             </field>
         </field>
