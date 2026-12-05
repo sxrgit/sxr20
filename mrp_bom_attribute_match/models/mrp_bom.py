@@ -23,12 +23,12 @@ class MrpBomLine(models.Model):
         compute="_compute_match_on_attribute_ids",
         store=True,
     )
-    product_uom_category_id = fields.Many2one(
-        "uom.category",
-        related=None,
-        compute="_compute_product_uom_category_id",
-        compute_sudo=True,
-    )
+    # product_uom_category_id = fields.Many2one(
+    #     "uom.category",
+    #     related=None,
+    #     compute="_compute_product_uom_category_id",
+    #     compute_sudo=True,
+    # )
 
 
     @api.model_create_multi
@@ -47,32 +47,32 @@ class MrpBomLine(models.Model):
                 )
         return super().create(vals_list)
 
-    @api.depends("product_id", "component_template_id")
-    def _compute_product_uom_category_id(self):
-        """Compute the product_uom_category_id field.
-
-        This is the product category that will be allowed to use on the product_uom_id
-        field, already covered by core module:
-        https://github.com/odoo/odoo/blob/331b9435c/addons/mrp/models/mrp_bom.py#L372
-
-        In core, though, this field is related to "product_id.uom_id.category_id".
-        Here we make it computed to choose between component_template_id and
-        product_id, depending on which one is set
-        """
-        # pylint: disable=missing-return
-        # NOTE: To play nice with other modules trying to do the same:
-        #   1) Set the field value as if it were a related field (core behaviour)
-        #   2) Call super (if it's there)
-        #   3) Update only the records we want
-        for rec in self:
-            rec.product_uom_category_id = rec.product_id.uom_id.category_id
-        if hasattr(super(), "_compute_product_uom_category_id"):
-            super()._compute_product_uom_category_id()
-        for rec in self:
-            if rec.component_template_id:
-                rec.product_uom_category_id = (
-                    rec.component_template_id.uom_id.category_id
-                )
+    # @api.depends("product_id", "component_template_id")
+    # def _compute_product_uom_category_id(self):
+    #     """Compute the product_uom_category_id field.
+    #
+    #     This is the product category that will be allowed to use on the product_uom_id
+    #     field, already covered by core module:
+    #     https://github.com/odoo/odoo/blob/331b9435c/addons/mrp/models/mrp_bom.py#L372
+    #
+    #     In core, though, this field is related to "product_id.uom_id.category_id".
+    #     Here we make it computed to choose between component_template_id and
+    #     product_id, depending on which one is set
+    #     """
+    #     # pylint: disable=missing-return
+    #     # NOTE: To play nice with other modules trying to do the same:
+    #     #   1) Set the field value as if it were a related field (core behaviour)
+    #     #   2) Call super (if it's there)
+    #     #   3) Update only the records we want
+    #     for rec in self:
+    #         rec.product_uom_category_id = rec.product_id.uom_id.category_id
+    #     if hasattr(super(), "_compute_product_uom_category_id"):
+    #         super()._compute_product_uom_category_id()
+    #     for rec in self:
+    #         if rec.component_template_id:
+    #             rec.product_uom_category_id = (
+    #                 rec.component_template_id.uom_id.category_id
+    #             )
 
     @api.onchange("component_template_id")
     def _onchange_component_template_id(self):
