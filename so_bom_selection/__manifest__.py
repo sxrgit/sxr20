@@ -21,7 +21,7 @@
 ################################################################################
 {
     'name': "Bill Of Material from Sale Order Line",
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Manufacturing',
     'summary': 'Select the BOM in sale order line and generate the '
                'manufacturing order of components',

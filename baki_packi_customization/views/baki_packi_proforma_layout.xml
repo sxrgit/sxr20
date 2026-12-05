@@ -293,7 +293,6 @@
 
         <record id="sale.action_report_pro_forma_invoice" model="ir.actions.report">
             <field name="report_name">baki_packi_customization.report_pro_forma_document_baki_packi_ext</field>
-            <field name="report_file">baki_packi_customization.report_pro_forma_document_baki_packi_ext</field>
             <field name="paperformat_id" ref="baki_packi_customization.paperformat_baki_packi_proforma"/>
         </record>
 

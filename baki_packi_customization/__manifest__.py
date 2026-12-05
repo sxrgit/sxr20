@@ -1,6 +1,6 @@
 {
     'name': 'Baki Packi Customizations',
-    'version': '18.0.0.1',
+    'version': '20.0.1.0.0',
     'category': 'Sale/project',
     'summary': 'Baki Packi Customizations',
     'license': 'AGPL-3',
