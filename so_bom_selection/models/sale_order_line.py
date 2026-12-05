@@ -28,8 +28,7 @@ class SaleOrderLine(models.Model):
 
     bom_id = fields.Many2one('mrp.bom', string='Bill of Material',
                              help="Bill of materials for the product")
-    product_template_id = fields.Many2one(related="product_id.product_tmpl_id",
-                                          string="Template Id of Selected"
+    product_template_id = fields.Many2one(string="Template Id of Selected"
                                                  " Product",
                                           help="Template id of the "
                                                "selected product")
