@@ -23,7 +23,7 @@
         id="dynamic_filter_template_product_product_products_item"
         inherit_id="website_sale.dynamic_filter_template_product_product_products_item"
     >
-        <xpath expr="//button[hasclass('js_add_cart')]" position="attributes">
+        <xpath expr="//button[@name='add_to_cart']" position="attributes">
             <attribute name="t-if">
                 website.website_show_price and not record.website_hide_price
             </attribute>
