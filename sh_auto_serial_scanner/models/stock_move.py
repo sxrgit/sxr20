@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Copyright (C) Softhealer Technologies.
 
-from odoo import Command, _, models
+from odoo import Command, _, models, fields, api
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare
 
@@ -9,6 +9,19 @@ from odoo.tools.float_utils import float_compare
 class StockMove(models.Model):
     _name = 'stock.move'
     _inherit = ["stock.move"]
+
+    _barcode_scanned = fields.Char("Barcode Scanned", help="Value of the last barcode scanned.", store=False)
+
+    @api.onchange('_barcode_scanned')
+    def _on_barcode_scanned(self):
+        barcode = self._barcode_scanned
+        if barcode:
+            self._barcode_scanned = ""
+            return self.on_barcode_scanned(barcode)
+
+    def on_barcode_scanned(self, barcode):
+        raise NotImplementedError(
+            self.env._("In order to use barcodes.barcode_events_mixin, method on_barcode_scanned must be implemented"))
 
     def sh_auto_serial_scanner_search_or_create_lot_serial_number(self, lot_name, product_id):
         """
