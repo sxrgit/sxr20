@@ -8,29 +8,29 @@
                 <xpath expr="//field[@name='origin']" position="after">
                     <field name="responsible_user" options="{'no_create':True,'no_open':True}" readonly="state in ['cancel', 'done']"/>
                 </xpath>
-                <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='quantity']" position="replace">
+                <xpath expr="//field[@name='move_ids']/list/field[@name='quantity']" position="replace">
                     <field name="quantity" string="Quantity" readonly="not is_quantity_done_editable"
                            column_invisible="parent.state=='draft'"
                            decoration-danger="quantity > product_uom_qty and parent.state not in ['done', 'cancel']"/>
                 </xpath>
-                <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_uom']" position="after">
+                <xpath expr="//field[@name='move_ids']/list/field[@name='uom_id']" position="after">
                     <button name="action_print_label" string="Print Label" type="object" class="btn-primary"/>
                 </xpath>
-                <xpath expr="//field[@name='package_level_ids']" position="replace">
-                    <field name="package_level_ids" context="{'default_location_id': location_id, 'default_location_dest_id': location_dest_id, 'default_company_id': company_id}" readonly="state == 'done'"/>
-                </xpath>
+<!--                <xpath expr="//field[@name='package_level_ids']" position="replace">-->
+<!--                    <field name="package_level_ids" context="{'default_location_id': location_id, 'default_location_dest_id': location_dest_id, 'default_company_id': company_id}" readonly="state == 'done'"/>-->
+<!--                </xpath>-->
             </field>
          </record>
 
-        <record id="package_level_tree_view_picking_inherit" model="ir.ui.view">
-            <field name="name">stock.package_level.inherit</field>
-            <field name="model">stock.package_level</field>
-            <field name="inherit_id" ref="stock.package_level_tree_view_picking"/>
-            <field name="arch" type="xml">
-                <xpath expr="//button[@name='action_show_package_details']" position="after">
-                    <button name="action_print_package" string="Print Package" type="object" class="btn-primary"/>
-                </xpath>
-            </field>
-        </record>
+<!--        <record id="package_level_tree_view_picking_inherit" model="ir.ui.view">-->
+<!--            <field name="name">stock.package_level.inherit</field>-->
+<!--            <field name="model">stock.package_level</field>-->
+<!--            <field name="inherit_id" ref="stock.package_level_tree_view_picking"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <xpath expr="//button[@name='action_show_package_details']" position="after">-->
+<!--                    <button name="action_print_package" string="Print Package" type="object" class="btn-primary"/>-->
+<!--                </xpath>-->
+<!--            </field>-->
+<!--        </record>-->
     </data>
 </odoo>
