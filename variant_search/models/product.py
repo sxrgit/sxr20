@@ -26,7 +26,7 @@ class ProductProductExt(models.Model):
 	WARNING: we lose the "customer" description.
 	"""
 	_inherit = 'product.product'
-	var_desc = fields.Char(comment='Variant description', compute='_compute_var_desc', store=True)
+	var_desc = fields.Char(string='Variant description', compute='_compute_var_desc', store=True)
 	#var_desc = fields.Char(comment='Variant description', store=True)
 
 	def name_get(self):
