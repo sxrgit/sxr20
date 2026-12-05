@@ -8,7 +8,7 @@ from odoo.tools.float_utils import float_compare
 
 class StockMove(models.Model):
     _name = 'stock.move'
-    _inherit = ["barcodes.barcode_events_mixin", "stock.move"]
+    _inherit = ["stock.move"]
 
     def sh_auto_serial_scanner_search_or_create_lot_serial_number(self, lot_name, product_id):
         """
