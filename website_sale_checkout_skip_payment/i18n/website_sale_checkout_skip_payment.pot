@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -51,24 +51,22 @@ msgid "Contact"
 msgstr ""
 
 #. module: website_sale_checkout_skip_payment
-#: model:ir.model.fields,help:website_sale_checkout_skip_payment.field_res_config_settings__website_sale_checkout_payment_skip_message
-#: model:ir.model.fields,help:website_sale_checkout_skip_payment.field_website__website_sale_checkout_payment_skip_message
-msgid ""
-"Fill in this with a message for the customer to confirm the order as payment"
-" will be skipped."
+#: model:ir.model,website_form_label:website_sale_checkout_skip_payment.model_res_partner
+msgid "Create a Customer"
 msgstr ""
 
 #. module: website_sale_checkout_skip_payment
-#: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_res_config_settings__website_sale_checkout_payment_skip_message
-#: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_website__website_sale_checkout_payment_skip_message
-msgid "Message displayed instead of payment methods."
+#: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_res_partner__display_name
+#: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_website__display_name
+msgid "Display Name"
 msgstr ""
 
 #. module: website_sale_checkout_skip_payment
-#: model_terms:ir.ui.view,arch_db:website_sale_checkout_skip_payment.res_config_settings_view_form
-msgid ""
-"Message shown to the user during the payment step when payment will be "
-"skipped"
+#: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_res_config_settings__id
+#: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_res_partner__id
+#: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_website__id
+msgid "ID"
 msgstr ""
 
 #. module: website_sale_checkout_skip_payment
@@ -80,11 +78,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/website_sale_checkout_skip_payment/models/website.py:0
 msgid "Our team will check your order and send you payment information soon."
-msgstr ""
-
-#. module: website_sale_checkout_skip_payment
-#: model_terms:ir.ui.view,arch_db:website_sale_checkout_skip_payment.res_config_settings_view_form
-msgid "Sale Checkout Payment Skip Message"
 msgstr ""
 
 #. module: website_sale_checkout_skip_payment
@@ -104,12 +97,6 @@ msgid "Skip Website Checkout Payment"
 msgstr ""
 
 #. module: website_sale_checkout_skip_payment
-#. odoo-python
-#: code:addons/website_sale_checkout_skip_payment/models/website.py:0
-msgid "The payment step will be skipped. You can confirm the order."
-msgstr ""
-
-#. module: website_sale_checkout_skip_payment
 #: model:ir.model,name:website_sale_checkout_skip_payment.model_website
 msgid "Website"
 msgstr ""
@@ -121,5 +108,5 @@ msgstr ""
 
 #. module: website_sale_checkout_skip_payment
 #: model:ir.model.fields,field_description:website_sale_checkout_skip_payment.field_website__website_sale_checkout_skip_message
-msgid "Website Sale SKip Message"
+msgid "Website Sale Skip Message"
 msgstr ""
