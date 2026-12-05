@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <record id="stock.action_print_location_label_pdf" model="ir.actions.report">
+        <record id="action_report_location_barcode_rd" model="ir.actions.report">
             <field name="name">Location Barcode</field>
             <field name="model">stock.location</field>
             <field name="report_type">qweb-pdf</field>
