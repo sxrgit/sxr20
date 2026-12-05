@@ -1,0 +1,185 @@
+<odoo>
+    <data>
+        <template id="report_print_product_lebel_custom">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-foreach="o.move_line_ids" t-as="move_line">
+                        <div class="page">
+                            <div class="oe_structure"/>
+                            <table style="width:100%">
+                                <tr>
+                                    <td style="width:50%">
+                                        <span t-field="o.picking_id.name" style="font-size:25px"/>
+                                        <br/>
+                                        Date:
+                                        <span t-field="o.picking_id.scheduled_date" t-options='{"widget": "date"}'>
+                                            2021-9-01
+                                        </span>
+                                        <br/>
+                                       <t t-if="o.picking_id.picking_type_id.code == 'incoming'"> Received By:</t>
+                                        <t t-if="o.picking_id.picking_type_id.code == 'outgoing'"> Delivered By:</t>
+                                        <t t-if="o.picking_id.picking_type_id.code == 'internal'"> User:</t>
+                                        <span t-field="o.picking_id.responsible_user"/>
+                                    </td>
+                                    <td style="width:50%;">
+                                        <div t-field="move_line.lot_id.name"
+                                             t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:300px;height:50px;'}">
+                                            <div class="bg-light border-1 rounded d-flex flex-column align-items-center justify-content-center px-1 py-2 opacity-75 text-muted text-center">
+                                                (package barcode)
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <table style="width:100%;border:1px solid black;border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border:1px solid black">
+                                        <td name="th_product"
+                                            style="text-align:center;width: 60%;border:1px solid black">
+                                            Product
+                                        </td>
+                                        <td name="th_quantity"
+                                            style="text-align:center;width: 15%;border:1px solid black">
+                                            Qty. (Pack)
+                                        </td>
+                                        <td name="th_content_barcode"
+                                            style="text-align:center;width: 25%;border:1px solid black">Lot No.
+                                        </td>
+                                    </tr>
+                                </thead>
+                                <tr>
+                                    <td name="th_product"
+                                        style="padding-left:5px;border:1px solid black;width: 60%;">
+                                        <span t-field="o.product_id.display_name"/>
+                                        <t t-if="o.picking_id.picking_type_id.code != 'internal'"> <span t-field="o.product_id.barcode" t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:200px;height:50px;'}"/></t>
+                                    </td>
+                                    <td name="th_quantity"
+                                        style="text-align:right;padding-right:5px;border:1px solid black;width: 15%;">
+                                        <span t-out="move_line.quantity">12.0</span>
+                                        <span t-field="move_line.product_uom_id.name" groups="uom.group_uom">Units
+                                        </span>
+                                        <br/>
+                                         <t t-esc="o.get_package_bundle(move_line.quantity)"/>
+                                    </td>
+                                    <td name="th_product"
+                                        style="text-align:center;border:1px solid black;width: 25%;">
+
+                                        <br/>
+                                        <span t-out="move_line.lot_id.name"/>
+                                        <div t-field="move_line.lot_id.name"
+                                             t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:300px;height:50px;'}">
+                                            <div class="bg-light border-1 rounded d-flex flex-column align-items-center justify-content-center px-1 py-2 opacity-75 text-muted text-center">
+                                            </div>
+                                        </div>
+                                        <br/>
+
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </div>
+                        <t t-if="move_line != o.move_line_ids[-1]">
+                            <div style="page-break-after: always;"/>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_print_product_package_custom">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <table style="width:100%">
+                            <tr>
+                                <td style="width:50%">
+                                    <span t-field="o.package_id.name" style="font-size:25px"/>
+                                    <br/>
+                                    Date:
+                                    <span t-field="o.package_id.pack_date" t-options='{"widget": "date"}'>
+                                        2021-9-01
+                                    </span>
+                                    <br/>
+                                    Packed By:
+                                    <span t-field="o.picking_id.responsible_user"/>
+                                </td>
+                                <td style="width:50%;">
+                                    <div t-field="o.package_id.name"
+                                         t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:300px;height:50px;'}">
+                                        <div class="bg-light border-1 rounded d-flex flex-column align-items-center justify-content-center px-1 py-2 opacity-75 text-muted text-center">
+                                            (package barcode)
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <table style="width:100%;border:1px solid black;border-collapse: collapse;">
+                            <thead>
+                                <tr style="border:1px solid black">
+                                    <td name="th_product"
+                                        style="text-align:center;width: 70%;border:1px solid black">
+                                        Product
+                                    </td>
+                                    <td name="th_quantity"
+                                        style="text-align:center;width: 10%;border:1px solid black">
+                                        Qty.
+                                    </td>
+                                    <td name="th_content_barcode"
+                                        style="text-align:center;width: 20%;border:1px solid black">Lot No.
+                                    </td>
+                                </tr>
+                            </thead>
+                            <t t-foreach="o.move_line_ids" t-as="quant">
+                                <tr>
+                                    <td name="th_product"
+                                        style="padding-left:5px;border:1px solid black;width: 70%;">
+                                        <span t-field="quant.product_id.display_name"/>
+                                    </td>
+                                    <td name="th_quantity"
+                                        style="text-align:right;padding-right:5px;border:1px solid black;width: 10%;">
+                                        <span t-out="quant.quantity">12.0</span>
+                                        <span t-field="quant.product_uom_id.name" groups="uom.group_uom">Units
+                                        </span>
+                                        <br/>
+                                        <t t-esc="quant.move_id.get_package_bundle(quant.quantity)"/>
+                                    </td>
+                                    <td name="th_product"
+                                        style="text-align:center;border:1px solid black;width: 20%;">
+                                         <br/>
+                                        <span t-out="quant.lot_id.name"/>
+                                        <span t-field="quant.lot_id.name" t-options="{'widget': 'barcode', 'width': 600, 'height': 100, 'img_style': 'width:300px;height:50px;'}"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <record id="action_report_print_product_lebel_custom" model="ir.actions.report">
+            <field name="name">product level line report</field>
+            <field name="model">stock.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">stock_move_barcode_scan.report_print_product_lebel_custom</field>
+            <field name="print_report_name">'%s' % (object.picking_id.name)</field>
+            <field name="binding_model_id" ref=""/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="package_print_report.package_paperformat_report"/>
+        </record>
+
+<!--        <record id="action_report_print_product_package_custom" model="ir.actions.report">-->
+<!--            <field name="name">package product level line report</field>-->
+<!--            <field name="model">stock.package_level</field>-->
+<!--            <field name="report_type">qweb-pdf</field>-->
+<!--            <field name="report_name">stock_move_barcode_scan.report_print_product_package_custom</field>-->
+<!--            <field name="print_report_name">'package - %s' % (object.package_id.name)</field>-->
+<!--            <field name="binding_model_id" ref=""/>-->
+<!--            <field name="binding_type">report</field>-->
+<!--            <field name="paperformat_id" ref="package_print_report.package_paperformat_report"/>-->
+<!--        </record>-->
+    </data>
+</odoo>
