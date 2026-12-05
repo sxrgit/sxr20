@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_form_sale_order_sp_code" model="ir.ui.view">
+        <field name="name">view.form.sale.order.sp.code</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <field name="date_order" position="after">
+                <field name="sp_code"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_order_sp_code_view_order_tree" model="ir.ui.view">
+        <field name="name">sale.order.sp.code.view.order.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="sp_code"/>
+            </field>
+        </field>
+    </record>
+    <record id="sale_quote_sp_code_view_order_tree" model="ir.ui.view">
+        <field name="name">sale.quote.sp.code.view.order.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="sp_code"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_order_view_search_inherit_sp_code" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.sp.code</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <filter string="SP Code" name="sp_code" domain="[]" context="{'group_by': 'sp_code'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

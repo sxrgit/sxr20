@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="Utf-8" ?>
+<odoo>
+    <record id="baki_packi_product_product_form_view" model="ir.ui.view">
+        <field name="name">baki.packi.product.product.form</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_lots_and_weight']/label" position="before">
+                <label for="height"/>
+                <div class="o_row" name="height">
+                    <field name="height" class="oe_inline"/>
+                    <div name="height_a">
+                        <span>mm</span>
+                    </div>
+                </div>
+                <label for="bottom"/>
+                <div class="o_row" name="bottom">
+                    <field name="bottom" class="oe_inline"/>
+                    <div name="bottom_a">
+                        <span>mm</span>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

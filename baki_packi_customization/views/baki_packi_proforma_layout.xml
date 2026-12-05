@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="paperformat_baki_packi_proforma" model="report.paperformat">
+            <field name="name">Baki Packi Paper Format Proforma</field>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">80</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_spacing">75</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <template id="internal_layout_baki_packi_proforma">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+
+            <div class="header" t-att-style="report_header_style">
+
+                <div class="row" style="margin-top:25px">
+                    <img t-attf-src='/baki_packi_customization/static/src/img/img.png'/>
+                </div>
+
+                <div class="row" style="border-bottom:1px solid black">
+                    <div class="col-6">
+                        <strong>Delivery Address:</strong>
+                        <div t-field="o.partner_shipping_id"
+                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Invoice Address:</strong>
+                        <div t-field="o.partner_invoice_id"
+                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6">
+                        <span>PROFORMA INVOICE No.</span>
+                        <t t-esc="o.name"/>
+                        <br/>
+                        <span>Customer Code:</span>
+                        <t t-esc="o.partner_id.name"/>
+                        <br/>
+                        <span>Payment Terms:</span>
+                        <t t-if="o.payment_term_id" t-esc="o.payment_term_id.name"/>
+                        <br/>
+                        <span>Currency</span>
+                        Rupee
+                    </div>
+                    <div class="col-6">
+                        <div class="row">
+                            <div class="col-6">
+                                <span>Date:</span>
+                                <t t-esc="o.date_order.strftime('%d/%m/%Y')"/>
+                            </div>
+                            <div t-if="report_type == 'pdf'" class="col-6">
+                                Page:
+                                <span class="page"/>
+                                /
+                                <span class="topage"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <span>GSTIN:</span>
+                        <t t-esc="o.partner_id.vat"/>
+                        <br/>
+                        <span>Ref</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="article" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <t t-out="0"/>
+            </div>
+
+            <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                <div class="text-center" style="border-top: 1px solid black;">
+                    <span>
+                        33, K. M. PIO MANYARI KUNDLI, Kundli Industrial Area, Sonipat, Haryana, 131028
+                    </span>
+                    <br/>
+                    <span>
+                        Office No. +91 9870110040, 9560107373 e-mail bakipacki@gmail.com - www.bakipacki.com
+                    </span>
+                    <br/>
+                    <span>
+                        PAN: AAFCB6768C, GSTIN: 06AAFCB6768C1ZP
+
+                    </span>
+                </div>
+            </div>
+
+        </template>
+
+        <template id="report_pro_forma_document_baki_packi">
+            <t t-call="baki_packi_customization.internal_layout_baki_packi_proforma">
+
+                <div class="row" style="float:center;width:100%;">
+                    <table class="table table-bordered" name="invoice_line_table">
+                        <thead>
+                            <tr class="text-center" style="border:0px;font-size:16px">
+                                <th name="sl_no" width="5px">
+                                    <span>Product Code</span>
+                                </th>
+                                <th name="th_description">
+                                    <span>Description</span>
+                                </th>
+                                <th name="th_uom">
+                                    <span>Unit</span>
+                                </th>
+                                <th name="th_quantity">
+                                    <span>Quantity</span>
+                                </th>
+                                <th name="th_price_unit">
+                                    <span>Price per pcs</span>
+                                </th>
+                                <th name="th_taxes">
+                                    <span>Taxes</span>
+                                </th>
+                                <th name="th_discount">
+                                    <span>Discount .%</span>
+                                </th>
+                                <th name="th_subtotal">
+                                    <span>Net Price Per Line</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="order_tbody" style="border:0px;">
+                            <t t-set="current_subtotal" t-value="0"/>
+                            <t t-set="lines"
+                               t-value="o.order_line.sorted(key=lambda l: (-l.sequence, -l.id), reverse=True)"/>
+                            <t t-foreach="lines" t-as="line">
+                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_total"/>
+                                <tr style="border:0px;">
+                                    <td name="code_value" style="border-top: 0px">
+                                        <span t-esc="line.product_id.default_code"/>
+                                    </td>
+                                    <td name="line_name">
+                                        <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.product_uom" groups="uom.group_uom"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.product_uom_qty"/>
+                                    </td>
+                                    <td>
+                                        <span class="text-nowrap" t-field="line.price_unit"/>
+                                    </td>
+                                    <t t-set="taxes"
+                                       t-value="', '.join([(tax.invoice_label or tax.name) for tax in line.tax_id])"/>
+                                    <td name="td_taxes">
+                                        <span t-out="taxes">Tax 15%</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.discount">-</span>
+                                    </td>
+                                    <td name="td_subtotal"
+                                        class="text-end o_price_total">
+                                        <span t-field="line.price_total">27.00</span>
+                                    </td>
+                                </tr>
+                            </t>
+
+                            <tr class="is-subtotal text-end">
+                                <td colspan="99">
+                                    <strong class="mr16">Total</strong>
+                                    <span t-esc="current_subtotal"
+                                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                    />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <t t-if="o.company_id.account_fiscal_country_id.code == 'IN'">
+                    <t t-set="hsn_summary" t-value="o._l10n_in_get_hsn_summary_table()"/>
+
+                    <t t-if="hsn_summary">
+                        <div name="l10n_in_hsn_summary_com" class="mt-3">
+                            <table class="table table-sm"
+                                   style="page-break-inside: avoid;font-size: 12px; ">
+                                <thead style="border: 0px">
+                                    <th t-att-colspan="hsn_summary['nb_columns']">
+                                        <h6>HSN Summary</h6>
+                                    </th>
+                                </thead>
+                                <thead style="border: 0px">
+                                    <th style="border: 0px">HSN/SAC</th>
+                                    <th class="text-end">Rate %</th>
+                                    <th class="text-end">Taxable Value</th>
+                                    <th class="text-end" t-if="hsn_summary['has_gst']">SGST</th>
+                                    <th class="text-end" t-if="hsn_summary['has_gst']">CGST</th>
+                                    <th class="text-end" t-if="hsn_summary['has_igst']">IGST</th>
+                                    <th class="text-end" t-if="hsn_summary['has_cess']">CESS</th>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="hsn_summary['items']" t-as="item" style="border:0px">
+                                        <td t-esc="item['l10n_in_hsn_code']"/>
+                                        <td class="text-end" t-esc="item['rate']"/>
+                                        <td class="text-end">
+                                            <span t-esc="item['amount_untaxed']"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                        <td class="text-end" t-if="hsn_summary['has_gst']">
+                                            <span t-esc="item['tax_amount_sgst']"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                        <td class="text-end" t-if="hsn_summary['has_gst']">
+                                            <span t-esc="item['tax_amount_cgst']"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                        <td class="text-end" t-if="hsn_summary['has_igst']">
+                                            <span t-esc="item['tax_amount_igst']"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                        <td class="text-end" t-if="hsn_summary['has_cess']">
+                                            <span t-esc="item['tax_amount_cess']"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+
+                <div style="height: 100px;">
+                    <span>Notes:</span>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <span>Note:</span>
+                        <br/>
+                        <span>1) Quantity can differ as 15% +/-</span>
+                        <br/>
+                        <span>2) Delivery period max 40 days</span>
+                        <br/>
+                        <span>3) Transport and taxes extra.</span>
+                        <br/>
+                        <span>4) Payment should be before dispatching our goods from our pune godown.</span>
+                        <br/>
+                        <span style="float:right;margin-right:50px;margin-bottom:45px">For BAKI PACKI Pvt. Ltd.</span>
+                        <br/>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-9">
+                        <h4>
+                            <u>THANK YOU FOR YOUR BUSINESS!</u>
+                        </h4>
+                    </div>
+                    <div class="col-3">
+                        <span>Authorised Signatory</span>
+                    </div>
+                </div>
+
+            </t>
+        </template>
+
+        <template id="report_pro_forma_document_baki_packi_ext">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="lang" t-value="o.partner_id.lang"/>
+                    <t t-set="print_with_payments" t-value="True"/>
+                    <t t-call="baki_packi_customization.report_pro_forma_document_baki_packi" t-lang="lang"/>
+                </t>
+            </t>
+        </template>
+
+        <record id="sale.action_report_pro_forma_invoice" model="ir.actions.report">
+            <field name="report_name">baki_packi_customization.report_pro_forma_document_baki_packi_ext</field>
+            <field name="report_file">baki_packi_customization.report_pro_forma_document_baki_packi_ext</field>
+            <field name="paperformat_id" ref="baki_packi_customization.paperformat_baki_packi_proforma"/>
+        </record>
+
+        <record id="sale.email_template_edi_sale" model="mail.template">
+            <field name="report_template_ids" eval="[(5,0), (4, ref('sale.action_report_pro_forma_invoice'))]"/>
+        </record>
+
+    </data>
+</odoo>
